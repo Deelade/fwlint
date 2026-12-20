@@ -1,0 +1,60 @@
+{
+  "name": "shadow-demo",
+  "default_policy": "deny",
+  "rules": [
+    {
+      "name": "allow-web",
+      "action": "allow",
+      "source": "10.0.0.0/8",
+      "destination": "10.5.0.0/16",
+      "port": "80,443",
+      "protocol": "tcp",
+      "log": true
+    },
+    {
+      "name": "allow-web-again",
+      "action": "allow",
+      "source": "10.0.0.0/8",
+      "destination": "10.5.0.0/16",
+      "port": "80,443",
+      "protocol": "tcp",
+      "log": true
+    },
+    {
+      "name": "allow-web-tls",
+      "action": "allow",
+      "source": "10.1.0.0/16",
+      "destination": "10.5.0.0/16",
+      "port": "443",
+      "protocol": "tcp",
+      "log": true
+    },
+    {
+      "name": "deny-telnet",
+      "action": "deny",
+      "source": "any",
+      "destination": "any",
+      "port": "23",
+      "protocol": "tcp",
+      "log": true
+    },
+    {
+      "name": "allow-admin-range",
+      "action": "allow",
+      "source": "10.0.0.0/8",
+      "destination": "10.5.0.0/16",
+      "port": "20-1024",
+      "protocol": "tcp",
+      "log": true
+    },
+    {
+      "name": "allow-old-admin",
+      "action": "allow",
+      "source": "10.2.0.0/16",
+      "destination": "10.5.0.0/16",
+      "port": "22",
+      "protocol": "tcp",
+      "log": false
+    }
+  ]
+}

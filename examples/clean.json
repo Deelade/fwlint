@@ -1,0 +1,42 @@
+{
+  "name": "clean-edge",
+  "default_policy": "deny",
+  "rules": [
+    {
+      "name": "https-internal",
+      "action": "allow",
+      "source": "10.10.0.0/16",
+      "destination": "10.20.0.0/16",
+      "port": "443",
+      "protocol": "tcp",
+      "log": true
+    },
+    {
+      "name": "dns-from-admin",
+      "action": "allow",
+      "source": "10.10.50.0/24",
+      "destination": "10.20.0.53/32",
+      "port": "53",
+      "protocol": "udp",
+      "log": true
+    },
+    {
+      "name": "block-telnet",
+      "action": "deny",
+      "source": "any",
+      "destination": "any",
+      "port": "23",
+      "protocol": "tcp",
+      "log": true
+    },
+    {
+      "name": "deny-all-logged",
+      "action": "deny",
+      "source": "any",
+      "destination": "any",
+      "port": "any",
+      "protocol": "any",
+      "log": true
+    }
+  ]
+}

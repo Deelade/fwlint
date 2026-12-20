@@ -1,0 +1,51 @@
+{
+  "name": "dmz-exposed",
+  "default_policy": "deny",
+  "rules": [
+    {
+      "name": "ssh-from-any",
+      "action": "allow",
+      "source": "any",
+      "destination": "10.0.0.10/32",
+      "port": "22",
+      "protocol": "tcp",
+      "log": true
+    },
+    {
+      "name": "telnet-from-public",
+      "action": "allow",
+      "source": "203.0.113.0/24",
+      "destination": "10.0.0.0/24",
+      "port": "23",
+      "protocol": "tcp",
+      "log": true
+    },
+    {
+      "name": "smb-open",
+      "action": "allow",
+      "source": "198.51.100.0/24",
+      "destination": "10.0.0.0/24",
+      "port": "445",
+      "protocol": "tcp",
+      "log": false
+    },
+    {
+      "name": "db-broad",
+      "action": "allow",
+      "source": "10.0.0.0/8",
+      "destination": "10.0.5.0/24",
+      "port": "1433,3306,5432,6379,27017",
+      "protocol": "tcp",
+      "log": true
+    },
+    {
+      "name": "high-ports",
+      "action": "allow",
+      "source": "192.0.2.0/24",
+      "destination": "any",
+      "port": "1-65535",
+      "protocol": "tcp",
+      "log": true
+    }
+  ]
+}

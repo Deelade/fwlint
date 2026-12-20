@@ -1,0 +1,15 @@
+{
+  "name": "wide-open",
+  "default_policy": "allow",
+  "rules": [
+    {
+      "name": "permit-all",
+      "action": "allow",
+      "source": "any",
+      "destination": "any",
+      "port": "any",
+      "protocol": "any",
+      "log": false
+    }
+  ]
+}
